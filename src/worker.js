@@ -4,7 +4,12 @@
 // Always re-check against each casino's own "restricted countries" list.
 
 // Blocked for everyone, whatever the casino (Sweden + sanctioned countries).
-const ALWAYS_BLOCKED = new Set(["SE", "KP", "IR", "SY", "CU"]);
+// Always blocked: Sweden (our own rule), sanctioned countries, and markets where promoting
+// offshore casinos is itself illegal: Brazil (Provisional Measure 1,394, 25 Sep 2026 – betting and its
+// promotion banned), India (PROG Act 2025, in force 1 May 2026 – advertising online money games is a
+// criminal offence), Japan (revised addiction law, Sep 2025 – affiliate links to offshore casinos banned),
+// Indonesia (online gambling illegal).
+const ALWAYS_BLOCKED = new Set(["SE", "KP", "IR", "SY", "CU", "BR", "IN", "JP", "ID"]);
 
 const CASINO_BLOCKED = {
   stake: new Set([
@@ -27,8 +32,8 @@ const CASINO_BLOCKED = {
     "IQ", "IL", "MM", "SS", "YE", "ZW", "NI"
   ])
 };
-// Ontario (Canada) is restricted by Stake, Shuffle and Roobet.
-const ONTARIO_BLOCKED = new Set(["stake", "shuffle", "roobet"]);
+// Ontario (Canada): AGCO rules bar affiliates from promoting sites not registered in Ontario. Hide all four.
+const ONTARIO_BLOCKED = new Set(["stake", "shuffle", "gamdom", "roobet"]);
 // Alberta opened a regulated iGaming market on 13 July 2026 (grey-market cut-off 13 October 2026).
 // Stake moved Albertans to its locally licensed Stake Canada site; treat Alberta as closed for all four.
 const ALBERTA_BLOCKED = new Set(["stake", "shuffle", "gamdom", "roobet"]);

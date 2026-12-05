@@ -293,6 +293,20 @@ _STAKE_BOX = box("stake")
 for _s in ["stake-welcome-bonus-explained","is-stake-legit","stake-rakeback-calculator","stake-monthly-bonus-calculator","how-to-get-stake-bronze","how-to-claim-stake-weekly-bonus","stake-promo-code-canada","stake-shuffle-minimum-deposit","stake-weekly-bonus-calculator","stake-vs-roobet","stake-vs-shuffle","best-crypto-casino-high-rollers"]:
     if _s in GUIDES and _STAKE_BOX in GUIDES[_s]["body"] and "stake-promo-code-existing-users" not in GUIDES[_s]["body"]:
         GUIDES[_s]["body"] = GUIDES[_s]["body"].replace(_STAKE_BOX, _EX_LINK + _STAKE_BOX, 1)
+# Canada note on pages Canadians land on (they search the same English queries as everyone else).
+_CA_NOTE = {
+ "stake-weekly-bonus-calculator": 'In Canada? Stake and code BONUSVAULT are available across Canada except Ontario and Alberta – see <a href="../stake-promo-code-canada/">Stake promo code Canada</a>.',
+ "stake-promo-code-existing-users": 'In Canada? Stake is available across Canada except Ontario and Alberta – see <a href="../stake-promo-code-canada/">Stake promo code Canada</a>.',
+ "stake-vs-roobet": 'In Canada? Neither site is available in Ontario or Alberta. Elsewhere in Canada, see <a href="../stake-promo-code-canada/">Stake promo code Canada</a>.',
+ "roobet-promo-code-existing-users": 'In Canada? Roobet isn\'t available in Ontario or Alberta. For Stake elsewhere in Canada, see <a href="../stake-promo-code-canada/">Stake promo code Canada</a>.',
+ "gamdom-promo-code-existing-users": 'In Canada? Gamdom isn\'t shown in Ontario or Alberta. For Stake elsewhere in Canada, see <a href="../stake-promo-code-canada/">Stake promo code Canada</a>.',
+}
+for _s, _txt in _CA_NOTE.items():
+    if _s in GUIDES:
+        _b = GUIDES[_s]["body"]
+        _i = _b.rfind('<div class="box" data-casino=')
+        _note = f'<p class="terms" style="margin:14px 0 6px">{_txt}</p>'
+        GUIDES[_s]["body"] = (_b[:_i] + _note + _b[_i:]) if _i > 0 else (_b + _note)
 def _cta_block(items):
     out = []
     for _c, _line in items:
