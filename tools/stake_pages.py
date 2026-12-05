@@ -75,10 +75,10 @@ STAKE_WEEKLY_CALC = CALC_CSS + """
 </script>"""
 
 GUIDES["stake-weekly-bonus-calculator"] = dict(
- title="Stake Weekly Bonus Calculator ({{MONTH}}) – Estimate Your Weekly Boost",
- desc="Free Stake weekly bonus calculator. Estimate your Stake weekly boost from last week's wagers, game type and VIP level, plus how the weekly bonus works and when it's paid.",
- h1="Stake <em>weekly bonus</em> calculator", crumb="Stake weekly bonus calculator",
- lead="Stake's weekly boost depends on how much you wagered in the last 7 days and your VIP level. Stake doesn't publish the exact formula, so this calculator gives an honest ballpark – and a personal estimate if you add one boost you've already received.",
+ title="Stake Weekly Bonus Calculator ({{MONTH}}) – Weekly Boost Estimate",
+ desc="Free Stake weekly bonus calculator (Stake weekly boost calculator). Estimate your Stake weekly boost from last week's wagers, game type and VIP level, plus how the weekly bonus works and when it's paid.",
+ h1="Stake weekly bonus calculator: <em>weekly boost</em> estimate", crumb="Stake weekly bonus calculator",
+ lead="Stake calls its weekly bonus the weekly boost. It depends on how much you wagered in the last 7 days and your VIP level. Stake doesn't publish the exact formula, so this calculator gives an honest ballpark – and a personal estimate if you add one boost you've already received.",
  body=STAKE_WEEKLY_CALC + CMP_CSS + f"""<h2>How the Stake weekly boost works</h2>
 <p>According to <a href="{_HELP_VIP}" target="_blank" rel="noopener">Stake's VIP program page</a>, the weekly boost is calculated from your wagering over the previous 7 days plus a base amount tied to your VIP level. The more you wagered, the higher the boost.</p>
 <ul class="list">
@@ -134,6 +134,9 @@ GUIDES["stake-promo-code-existing-users"] = dict(
 <p>If you don't have a Stake account yet, use code BONUSVAULT when you sign up – it also starts rakeback from your first bet. Here's <a href="../where-to-enter-stake-promo-code/">where to enter the Stake promo code</a>.</p>
 {box("stake")}""",
  faq=[("Is there a Stake promo code for existing users?","Not for the welcome bonus – that's for new accounts only. Existing players can redeem bonus drop codes and get VIP rewards like the weekly boost without a code."),
+      ("Can I use BONUSVAULT on my existing Stake account?","Only within 24 hours of creating the account, under Account › Settings › Offers. After that, no welcome code can be added."),
+      ("Does Stake give reload bonuses to existing users?","Yes, but only from Platinum VIP ($250,000 wagered). Below that, existing players get the weekly boost and monthly bonus from Bronze, plus bonus drops."),
+      ("What can I get if I already have a Stake account?","Bonus drops, the weekly boost and monthly bonus from Bronze, rakeback, level-up bonuses, reloads from Platinum, and Stake's daily race and weekly raffle."),
       ("Can I add a Stake promo code after signing up?","Only within 24 hours of creating your account, under Account › Settings › Offers. After that it's no longer possible."),
       ("Where do I find Stake bonus drop codes?","On Stake's official channels, such as its X account, Telegram, forum and streams. Drops are limited and often need a minimum amount wagered in the past 7 days."),
       ("How do I redeem a Stake bonus drop?","Go to Account › Settings › Offers › Redeem Bonus Drop and enter the code, or type /drop and the code in Stake's chat.")])

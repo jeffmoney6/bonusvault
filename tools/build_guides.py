@@ -148,16 +148,19 @@ rows = trow(["","Stake","Roobet"], head=True) + \
  trow(["Welcome offer","200% first deposit bonus","20% cashback for 7 days"]) + \
  trow(["Wagering","40x on deposit + bonus","None on cashback"]) + \
  trow(["Minimum deposit","$10","$5"]) + \
- trow(["Code","BONUSVAULT","VAULRBONUS"]) + \
+ trow(["Games","About 3,000–3,500 + many Originals","5,000+"]) + \
+ trow(["Rakeback","From first bet with a code, or from Bronze","Through RooWards"]) + \
+ trow(["Code","BONUSVAULT","vaulrbonus"]) + \
  trow(["Licence","Curaçao","Curaçao"]) + \
  trow(["Sportsbook","Yes","Yes"]) + \
  trow(["KYC","Level-based","On request"])
 GUIDES["stake-vs-roobet"] = dict(
- title="Stake vs Roobet ({{MONTH}}) – Bonus, Games &amp; Rakeback Compared",
- desc="Stake vs Roobet: 200% deposit bonus vs 20% no-wagering cashback, number of games, rakeback, VIP and sportsbook. Side-by-side table plus codes BONUSVAULT and VAULRBONUS.",
- h1="Stake vs <em>Roobet</em>", crumb="Stake vs Roobet",
- lead="Stake and Roobet are two of the best-known crypto casinos, but their welcome offers work very differently. Here's a side-by-side comparison to help you pick.",
- body=CMP_CSS + f"""<h2>Side-by-side</h2><table class="cmp">{rows}</table>
+ title="Stake vs Roobet ({{MONTH}}): Which Is Better? Bonus, Games &amp; Rakeback",
+ desc="Stake vs Roobet (or Roobet vs Stake): 200% deposit bonus vs 20% no-wagering cashback, number of games, rakeback, VIP and sportsbook. Side-by-side table plus codes BONUSVAULT and VAULRBONUS.",
+ h1="Stake vs Roobet: <em>which is better?</em>", crumb="Stake vs Roobet",
+ lead="Stake vs Roobet in one minute: Stake has the bigger welcome match, the deeper VIP ladder and more Originals; Roobet has more games and a simpler no-wagering cashback. Here's the full side-by-side.",
+ body=CMP_CSS + f"""<div class="note"><b>Quick verdict.</b> Pick <b>Stake</b> if you want the biggest welcome match, sports betting and a long-term VIP program. Pick <b>Roobet</b> if you want the largest slot library and a welcome offer with no wagering.</div>
+<h2>Stake vs Roobet side-by-side</h2><table class="cmp">{rows}</table>
 <h2>Welcome offer</h2>
 <p>Stake gives a 200% match on your first deposit – a much bigger starting balance – but 40x wagering applies to your deposit plus the bonus. Roobet instead returns 20% of your losses as cashback during your first 7 days, with no wagering, capped at $200 per day and $1,400 in total.</p>
 <h2>Number of games</h2>
@@ -284,6 +287,12 @@ def calc_cta(slug, line):
     return (f'<div class="calc-cta" data-casino="{slug}"><p>{line}</p>'
             f'<a class="btn go-copy" href="{c["url"]}" data-code="{c["copy"]}" data-name="{c["name"]}" target="_blank" rel="sponsored nofollow noopener">Copy code &amp; go to {c["name"]}</a>'
             f'<span class="ct">{c["terms"]}</span></div>')
+# Link to the Stake existing-users page from other Stake pages (it ranks close to page 1).
+_EX_LINK = '<p class="terms" style="margin:18px 0 8px">Already have a Stake account? See <a href="../stake-promo-code-existing-users/">what existing Stake users can claim</a>.</p>'
+_STAKE_BOX = box("stake")
+for _s in ["stake-welcome-bonus-explained","is-stake-legit","stake-rakeback-calculator","stake-monthly-bonus-calculator","how-to-get-stake-bronze","how-to-claim-stake-weekly-bonus","stake-promo-code-canada","stake-shuffle-minimum-deposit","stake-weekly-bonus-calculator","stake-vs-roobet","stake-vs-shuffle","best-crypto-casino-high-rollers"]:
+    if _s in GUIDES and _STAKE_BOX in GUIDES[_s]["body"] and "stake-promo-code-existing-users" not in GUIDES[_s]["body"]:
+        GUIDES[_s]["body"] = GUIDES[_s]["body"].replace(_STAKE_BOX, _EX_LINK + _STAKE_BOX, 1)
 def _cta_block(items):
     out = []
     for _c, _line in items:
