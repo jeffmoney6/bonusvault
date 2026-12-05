@@ -101,15 +101,25 @@ GUIDES["stake-weekly-bonus-calculator"] = dict(
       ("Is this Stake weekly bonus calculator accurate?","It's an estimate. Add one weekly boost you've already received to get an estimate based on your own account instead of a rough range.")])
 OG["stake-weekly-bonus-calculator"] = "stake"
 
+def _bridge(slug, line):
+    c = C[slug]
+    return (f'<div class="calc-cta" data-casino="{slug}"><p>{line}</p>'
+            f'<a class="btn go-copy" href="{c["url"]}" data-code="{c["copy"]}" data-name="{c["name"]}" target="_blank" rel="sponsored nofollow noopener">Copy code &amp; go to {c["name"]}</a>'
+            f'<span class="ct">{c["terms"]}</span></div>')
+_BRIDGE_CSS = '<style>.calc-cta{margin-top:12px;padding:14px 16px;border:2px dashed var(--ink);border-radius:8px;background:var(--ticket)}.calc-cta p{margin:0 0 10px;font-weight:700}.calc-cta .btn{display:inline-block}.calc-cta .ct{display:block;margin-top:8px;font-size:12.5px}</style>'
 GUIDES["stake-promo-code-existing-users"] = dict(
  title="Stake Promo Code for Existing Users ({{MONTH}}) – What Actually Works",
  desc="Is there a Stake promo code for existing users? The honest answer: welcome codes are for new accounts only. Here's what existing players can claim – bonus drops, VIP boosts, reloads and races.",
  h1="Stake promo code for <em>existing users</em>", crumb="Stake promo code for existing users",
  lead="Short answer: there's no promo code that gives an existing Stake account the welcome bonus. Pages promising one are wrong. But existing players do have codes and rewards – here's what really exists and how to claim it.",
- body=CMP_CSS + f"""<h2>Welcome codes are for new accounts only</h2>
+ body=CMP_CSS + _BRIDGE_CSS + f"""<h2>Welcome codes are for new accounts only</h2>
 <p>A welcome or referral code like BONUSVAULT can only be added when you sign up, or under Account › Settings › Offers within 24 hours of creating your account (<a href="{_HELP_WELCOME}" target="_blank" rel="noopener">Stake help center</a>). After that the field closes. If you signed up with a code but something didn't apply, Stake asks you to contact live chat.</p>
 <h2>What existing players can claim</h2>
 <table class="cmp">{trow(["Reward","Code needed?","Who gets it"],head=True)}{trow(["Bonus drops","Yes – a drop code","Active players who meet the drop's wagering requirement"])}{trow(["Weekly boost","No","Bronze VIP and up"])}{trow(["Monthly bonus","No","Bronze VIP and up, paid by email"])}{trow(["Level-up bonus","No","Everyone who reaches a new VIP level"])}{trow(["Rakeback","No","Bronze VIP and up, or from day one with a welcome code"])}{trow(["Reload","No","Platinum VIP and up"])}{trow(["Daily race &amp; weekly raffle","No","Anyone who plays during the period"])}</table>
+<div class="calc-cta" style="background:var(--paper)"><p>Already on Stake? The welcome code can't be added to your account. New-account offers only work at a casino you're not on yet:</p></div>
+{_bridge("gamdom", "Gamdom – 15% rakeback for your first 7 days, no wagering. Code dreambig.")}
+{_bridge("roobet", "Roobet – 20% cashback for your first 7 days, no wagering. Code vaulrbonus.")}
+<p class="terms">Don't open a second Stake account to get the welcome offer again – it breaks Stake's terms and can get both accounts closed.</p>
 <h2>Stake bonus drops – the only real "existing user" codes</h2>
 <p>Bonus drops are short codes Stake releases on its own channels, such as its official X account, Telegram, forum and streams. They're usually limited in number and gone within minutes.</p>
 <ul class="list">
@@ -121,7 +131,7 @@ GUIDES["stake-promo-code-existing-users"] = dict(
 <p>Most value for existing players comes from Stake's VIP program, which starts at Bronze after $10,000 in total wagers. You'll get rakeback, a weekly boost every Saturday and a monthly bonus around the 15th. Estimate yours with our <a href="../stake-weekly-bonus-calculator/">Stake weekly bonus calculator</a>.</p>
 <div class="note"><b>Opening a second account to get the welcome bonus again breaks Stake's terms</b> and can get both accounts closed and winnings withheld.</div>
 <h2>New to Stake?</h2>
-<p>If you don't have an account yet, use code BONUSVAULT when you sign up. Here's <a href="../where-to-enter-stake-promo-code/">where to enter the Stake promo code</a>.</p>
+<p>If you don't have a Stake account yet, use code BONUSVAULT when you sign up – it also starts rakeback from your first bet. Here's <a href="../where-to-enter-stake-promo-code/">where to enter the Stake promo code</a>.</p>
 {box("stake")}""",
  faq=[("Is there a Stake promo code for existing users?","Not for the welcome bonus – that's for new accounts only. Existing players can redeem bonus drop codes and get VIP rewards like the weekly boost without a code."),
       ("Can I add a Stake promo code after signing up?","Only within 24 hours of creating your account, under Account › Settings › Offers. After that it's no longer possible."),

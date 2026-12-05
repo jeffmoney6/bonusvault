@@ -247,6 +247,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"highroller_pa
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"claim_pages.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"batch2_pages.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"roobet_existing.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"batch3_pages.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"trust_pages.py")).read())
 
 GUIDE_TITLES = {
@@ -261,22 +262,36 @@ GUIDE_NEEDS = {"stake-vs-roobet":"stake,roobet","stake-vs-shuffle":"stake,shuffl
 
 # Code button right under calculator results (that's where visitors from Google land).
 CALC_CTA = {
- "stake-weekly-bonus-calculator": ("stake", "New to Stake? Code BONUSVAULT starts rakeback from your first bet."),
- "stake-welcome-bonus-explained": ("stake", "Ready to claim it? Code BONUSVAULT unlocks the 200% bonus and rakeback from your first bet."),
- "gamdom-rakeback-calculator": ("gamdom", "Get the 15% rakeback with code dreambig – no wagering."),
- "rakeback-calculator": ("gamdom", "Want 15% rakeback with no wagering? Gamdom gives it for your first 7 days with code dreambig."),
- "roobet-cashback": ("roobet", "Get 20% cashback for your first 7 days with code vaulrbonus – no wagering."),
- "stake-shuffle-minimum-deposit": ("stake", "Starting small? Stake's 200% bonus starts at $10 with code BONUSVAULT."),
+ "stake-weekly-bonus-calculator": [("note", "<b>What this number means:</b> an estimate of the boost Stake posts on Saturday for your last 7 days of play. Bronze VIPs and up get it every Saturday at 12:30 GMT as a post in Stake's VIP-only Telegram group – you're invited when you reach Bronze. Step by step: <a href=\"../how-to-claim-stake-weekly-bonus/\">how to claim the Stake weekly bonus</a>."),
+   ("gamdom", "Already on Stake? Welcome offers only work at a casino you're not on yet. At Gamdom, new accounts get 15% rakeback for 7 days with code dreambig – no wagering."),
+   ("stake", "New to Stake? Code BONUSVAULT starts rakeback from your first bet instead of at Bronze.")],
+ "stake-monthly-bonus-calculator": [("note", "<b>What this number means:</b> an estimate only. Stake emails the monthly bonus to Bronze VIPs and up, usually around the 15th – make sure your email address is confirmed."),
+   ("gamdom", "Already on Stake? At Gamdom, new accounts get 15% rakeback for 7 days with code dreambig – no wagering."),
+   ("stake", "New to Stake? Code BONUSVAULT starts rakeback from your first bet instead of at Bronze.")],
+ "stake-rakeback-calculator": [("stake", "Signing up? With code BONUSVAULT rakeback starts from your first bet – without a code it only starts at Bronze ($10,000 wagered)."),
+   ("gamdom", "Already on Stake? The code can't be added to an existing account. At Gamdom, new accounts get 15% rakeback for 7 days with code dreambig.")],
+ "how-to-get-stake-bronze": [("stake", "Not on Stake yet? Code BONUSVAULT gives you rakeback from your first bet, so you don't have to wait for Bronze."),
+   ("gamdom", "Already on Stake? At Gamdom, new accounts get 15% rakeback for 7 days with code dreambig – no wagering.")],
+ "stake-welcome-bonus-explained": [("stake", "Ready to claim it? Code BONUSVAULT unlocks the 200% bonus and rakeback from your first bet.")],
+ "gamdom-rakeback-calculator": [("gamdom", "Get the 15% rakeback with code dreambig – no wagering. New Gamdom accounts only: if you already have one, see <a href=\"../gamdom-promo-code-existing-users/\">what existing players get</a>.")],
+ "rakeback-calculator": [("gamdom", "Want 15% rakeback with no wagering? Gamdom gives it for your first 7 days with code dreambig (new accounts only).")],
+ "roobet-cashback": [("roobet", "Get 20% cashback for your first 7 days with code vaulrbonus – no wagering. New Roobet accounts only: if you already have one, see <a href=\"../roobet-promo-code-existing-users/\">what existing players get</a>.")],
+ "stake-shuffle-minimum-deposit": [("stake", "Starting small? Stake's 200% bonus starts at $10 with code BONUSVAULT.")],
 }
-CTA_CSS = '<style>.calc-cta{margin-top:16px;padding:14px 16px;border:2px dashed var(--ink);border-radius:8px;background:var(--ticket)}.calc-cta p{margin:0 0 10px;font-weight:700}.calc-cta .btn{display:inline-block}.calc-cta .ct{display:block;margin-top:8px;font-size:12.5px}</style>'
+CTA_CSS = '<style>.calc-cta{margin-top:16px;padding:14px 16px;border:2px dashed var(--ink);border-radius:8px;background:var(--ticket)}.calc-cta p{margin:0 0 10px;font-weight:700}.calc-cta .btn{display:inline-block}.calc-cta .ct{display:block;margin-top:8px;font-size:12.5px}.calc-note{margin-top:16px!important;font-size:15px}.calc-cta + .calc-cta{margin-top:10px}</style>'
 def calc_cta(slug, line):
     c = C[slug]
     return (f'<div class="calc-cta" data-casino="{slug}"><p>{line}</p>'
             f'<a class="btn go-copy" href="{c["url"]}" data-code="{c["copy"]}" data-name="{c["name"]}" target="_blank" rel="sponsored nofollow noopener">Copy code &amp; go to {c["name"]}</a>'
             f'<span class="ct">{c["terms"]}</span></div>')
-for _s, (_c, _line) in CALC_CTA.items():
+def _cta_block(items):
+    out = []
+    for _c, _line in items:
+        out.append(f'<p class="calc-note">{_line}</p>' if _c == "note" else calc_cta(_c, _line))
+    return "\n".join(out)
+for _s, _items in CALC_CTA.items():
     if _s in GUIDES and "\n</div>\n<script>" in GUIDES[_s]["body"]:
-        GUIDES[_s]["body"] = CTA_CSS + GUIDES[_s]["body"].replace("\n</div>\n<script>", "\n" + calc_cta(_c, _line) + "\n</div>\n<script>", 1)
+        GUIDES[_s]["body"] = CTA_CSS + GUIDES[_s]["body"].replace("\n</div>\n<script>", "\n" + _cta_block(_items) + "\n</div>\n<script>", 1)
     else:
         print("CTA not placed:", _s)
 
