@@ -222,7 +222,7 @@ CASINOS = [
        ("What is the minimum deposit at Roobet?","The welcome cashback can be activated with a deposit from $5."),
        ("Does Roobet require KYC?","Roobet can ask for verification, typically before withdrawals or to confirm eligibility for promotions."),
        ("Is there a Roobet no deposit promo code?","Roobet's welcome offer is cashback on what you play during your first 7 days, so it needs a deposit. Be careful with sites promising a no-deposit code – Roobet doesn't run one as a standard offer."),
-       ("Is there a Roobet promo code for existing users?","No. Welcome codes like VAULRBONUS are for new accounts. Existing players are rewarded through RooWards, weekly raffles and Roobet's own promotions.")],
+       ("Is there a Roobet promo code for existing users?","No. Welcome codes like VAULRBONUS are for new accounts. Existing players are rewarded through RooWards, weekly raffles and Roobet's own promotions. See <a href=\"/roobet-promo-code-existing-users/\">Roobet codes for existing users</a>.")],
  ),
 ]
 

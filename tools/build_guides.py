@@ -246,6 +246,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"stake_pages.p
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"highroller_page.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"claim_pages.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"batch2_pages.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"roobet_existing.py")).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"trust_pages.py")).read())
 
 GUIDE_TITLES = {
@@ -257,6 +258,28 @@ GUIDE_TITLES = {
  "crypto-casino-kyc":"Crypto casino KYC",
 }
 GUIDE_NEEDS = {"stake-vs-roobet":"stake,roobet","stake-vs-shuffle":"stake,shuffle","no-wagering-casino-bonuses":"gamdom,roobet","rakeback-explained":"gamdom"}
+
+# Code button right under calculator results (that's where visitors from Google land).
+CALC_CTA = {
+ "stake-weekly-bonus-calculator": ("stake", "New to Stake? Code BONUSVAULT starts rakeback from your first bet."),
+ "stake-welcome-bonus-explained": ("stake", "Ready to claim it? Code BONUSVAULT unlocks the 200% bonus and rakeback from your first bet."),
+ "gamdom-rakeback-calculator": ("gamdom", "Get the 15% rakeback with code dreambig – no wagering."),
+ "rakeback-calculator": ("gamdom", "Want 15% rakeback with no wagering? Gamdom gives it for your first 7 days with code dreambig."),
+ "roobet-cashback": ("roobet", "Get 20% cashback for your first 7 days with code vaulrbonus – no wagering."),
+ "stake-shuffle-minimum-deposit": ("stake", "Starting small? Stake's 200% bonus starts at $10 with code BONUSVAULT."),
+}
+CTA_CSS = '<style>.calc-cta{margin-top:16px;padding:14px 16px;border:2px dashed var(--ink);border-radius:8px;background:var(--ticket)}.calc-cta p{margin:0 0 10px;font-weight:700}.calc-cta .btn{display:inline-block}.calc-cta .ct{display:block;margin-top:8px;font-size:12.5px}</style>'
+def calc_cta(slug, line):
+    c = C[slug]
+    return (f'<div class="calc-cta" data-casino="{slug}"><p>{line}</p>'
+            f'<a class="btn go-copy" href="{c["url"]}" data-code="{c["copy"]}" data-name="{c["name"]}" target="_blank" rel="sponsored nofollow noopener">Copy code &amp; go to {c["name"]}</a>'
+            f'<span class="ct">{c["terms"]}</span></div>')
+for _s, (_c, _line) in CALC_CTA.items():
+    if _s in GUIDES and "\n</div>\n<script>" in GUIDES[_s]["body"]:
+        GUIDES[_s]["body"] = CTA_CSS + GUIDES[_s]["body"].replace("\n</div>\n<script>", "\n" + calc_cta(_c, _line) + "\n</div>\n<script>", 1)
+    else:
+        print("CTA not placed:", _s)
+
 GUIDE_TITLES.update(EXTRA_TITLES)
 GUIDE_NEEDS.update(EXTRA_NEEDS)
 
